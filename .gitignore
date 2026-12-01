@@ -1,0 +1,9 @@
+# 외부 저장소 클론 (각자 .git 보유, 용량 큼)
+raw/gajae-code/
+raw/oh-my-claudecode/
+raw/learn-harness-engineering/
+
+# 에이전트 런타임 세션 데이터 (sqlite, 로컬 상태)
+.gjc/
+
+.DS_Store

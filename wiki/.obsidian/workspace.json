@@ -1,0 +1,265 @@
+{
+  "main": {
+    "id": "fc3d802177befda8",
+    "type": "split",
+    "children": [
+      {
+        "id": "d97c90339b65ae33",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5c1cd9b0977c6f59",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "overview.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "overview"
+            }
+          },
+          {
+            "id": "eecbfd507bf1745e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "concepts/clean-state.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "clean-state"
+            }
+          },
+          {
+            "id": "2c2206fb43c836d2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:/Users/brad/Desktop/gjc-왕초보-가이드.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "gjc-왕초보-가이드"
+            }
+          },
+          {
+            "id": "44216404fc3eca94",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:/Users/brad/Desktop/gjc-왕초보-가이드.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "gjc-왕초보-가이드"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "15aecf2e06c24e05",
+    "type": "split",
+    "children": [
+      {
+        "id": "2c2ec8777338a4bf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eacb86dc1d49b45c",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "파일 탐색기"
+            }
+          },
+          {
+            "id": "2096bdd57e609dfa",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "검색"
+            }
+          },
+          {
+            "id": "43aa4c99480e242a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "북마크"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "8297b1ca74c1560a",
+    "type": "split",
+    "children": [
+      {
+        "id": "17d27f1ed66908a1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d3a89e438a3e132d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "무제.base",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "백링크"
+            }
+          },
+          {
+            "id": "8661214d40c300f6",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "무제.base",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "나가는 링크"
+            }
+          },
+          {
+            "id": "bd0efc5b8625a469",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "태그"
+            }
+          },
+          {
+            "id": "0e2c899025cecacd",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "모든 속성"
+            }
+          },
+          {
+            "id": "181b4458d1207df1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "무제.base",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "개요"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:빠른 전환기 열기": false,
+      "graph:그래프 뷰 열기": false,
+      "canvas:새 캔버스 만들기": false,
+      "templates:템플릿 삽입": false,
+      "command-palette:명령어 팔레트 열기": false,
+      "bases:새 베이스 생성하기": false
+    }
+  },
+  "active": "44216404fc3eca94",
+  "lastOpenFiles": [
+    "concepts/clean-state.md",
+    "file:/Users/brad/Downloads/Agent_101_MiniProject_starter/data/rules/01_대출반납.md",
+    "overview.md",
+    "syntheses/claude-code-vs-codex.md",
+    "syntheses",
+    "log.md",
+    "index.md",
+    "무제.canvas",
+    "무제.base",
+    "lectures/lecture-01.md",
+    "lectures/lecture-14.md",
+    "lectures/lecture-13.md",
+    "concepts/repo-system-of-record.md",
+    "concepts/quality-document.md",
+    "concepts/map-not-manual.md",
+    "concepts/maker-checker-separation.md",
+    "concepts/loop-engineering.md",
+    "concepts/initialization-phase.md",
+    "concepts/harness-subsystems.md",
+    "concepts/graph-engineering.md",
+    "projects/project-01.md",
+    "2026-11-06.md",
+    "harness/oh-my-claudecode.md",
+    "lectures/lecture-09.md",
+    "harness/gajae-code.md",
+    "harness/deepseek.md",
+    "harness/claude-code.md",
+    "concepts/verification-commands.md",
+    "concepts/sprint-contract.md"
+  ]
+}

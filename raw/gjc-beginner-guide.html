@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gjc(가재코드) 왕초보 완벽 가이드 — 모델 설정부터 랄프톤식 자동 실행까지</title>
+<style>
+:root{--bg:#fbfaf8;--fg:#1f1d1a;--mut:#6b655d;--line:#e6e1da;--acc:#e5482f;--acc2:#2f7de5;--card:#fff;--code:#f3efe9;--ok:#1f9d55;--warn:#c98a00;
+--term:#24262c;--tfg:#d6d3cc;--tmut:#7d7a74;--tacc:#ff7a59;--tgreen:#8fe0b0;--tyel:#f2c35b;--tred:#f0606a;--tbrown:#b89a8e}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--fg:#ece7df;--mut:#a39b90;--line:#2e2a24;--acc:#ff6a4d;--acc2:#6aa8ff;--card:#1d1a15;--code:#24201a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;word-break:keep-all}
+nav{position:fixed;top:0;left:0;bottom:0;width:280px;overflow:auto;padding:22px 14px;border-right:1px solid var(--line);background:var(--card)}
+nav .brand{font-weight:800;color:var(--acc);margin:0 8px 14px;font-size:18px;line-height:1.4}
+nav a{display:block;color:var(--mut);text-decoration:none;font-size:14px;padding:3px 8px;border-radius:6px;line-height:1.5}
+nav a:hover,nav a.on{color:var(--fg);background:var(--code)}
+nav a.l3{padding-left:22px;font-size:13px}
+main{margin-left:280px;max-width:960px;padding:40px 48px 140px}
+h1{font-size:34px;line-height:1.3;margin:0 0 8px;color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 24px}
+h2{font-size:25px;margin:64px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--acc);scroll-margin-top:16px}
+h3{font-size:19px;margin:32px 0 8px;scroll-margin-top:16px}
+a{color:var(--acc)}
+code{font:14px/1.5 "SF Mono",Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px}
+kbd{font:12px/1 "SF Mono",Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--card)}
+.code{position:relative;margin:12px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:0;font:14px/1.6 "SF Mono",Menlo,Consolas,monospace}
+pre code{background:none;padding:0}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:6px;padding:2px 8px;cursor:pointer}
+.copy:hover{color:var(--fg)}
+.note,.tip,.warn{margin:14px 0;padding:12px 16px;border-radius:0 10px 10px 0;background:var(--card);border-left:4px solid var(--acc2)}
+.tip{border-left-color:var(--ok)} .warn{border-left-color:var(--warn)}
+.note>b:first-child,.tip>b:first-child,.warn>b:first-child{display:block;margin-bottom:2px}
+.tbl{overflow:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--code);white-space:nowrap}
+ul,ol{padding-left:24px} li{margin:4px 0}
+figure{margin:18px 0;text-align:center}
+figure img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.steps{counter-reset:st;list-style:none;padding:0;margin:16px 0}
+.steps>li{counter-increment:st;position:relative;margin:0 0 16px;padding:16px 18px 16px 64px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(st);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps>li>b:first-child{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:14.5px;color:var(--mut)}
+.badge{display:inline-block;font:700 12px/1 "SF Mono",Menlo,monospace;padding:4px 7px;border-radius:4px;color:#1d1d1d}
+.b-def{background:var(--tgreen)} .b-arc{background:var(--tbrown)} .b-pln{background:var(--tyel)} .b-crt{background:var(--tred)} .b-exe{background:#ffb08a}
+.term{background:var(--term);color:var(--tfg);border-radius:12px;margin:16px 0;overflow:hidden;font:14px/1.65 "SF Mono",Menlo,Consolas,monospace;box-shadow:0 6px 24px rgba(0,0,0,.15);text-align:left}
+.term .bar{background:#1b1c20;padding:8px 12px;display:flex;align-items:center;gap:6px;color:var(--tmut);font-size:12px}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block;background:#ff5f57}
+.term .bar i:nth-child(2){background:#febc2e} .term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px}
+.term .body{padding:14px 18px;white-space:pre;overflow:auto}
+.t-m{color:var(--tmut)} .t-a{color:var(--tacc)} .t-g{color:var(--tgreen)} .t-y{color:var(--tyel)} .t-r{color:var(--tred)} .t-b{font-weight:700}
+.t-sel{color:var(--tacc);font-weight:700}
+.mock-label{display:inline-block;font:11px/1.6 -apple-system,sans-serif;color:var(--mut);border:1px dashed var(--mut);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+.flow .node{flex:1 1 150px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.flow .node b{display:block;font-size:16px}
+.flow .node small{color:var(--mut)}
+.flow .node.ro{border-color:var(--acc2)} .flow .node.gate{border-color:var(--warn);border-style:dashed} .flow .node.run{border-color:var(--acc)}
+.flow .arr{align-self:center;color:var(--mut);font-size:22px}
+.checklist ul{padding-left:4px} .checklist li{list-style:none}
+@media (max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);max-height:40vh}main{margin:0;padding:24px 16px 80px}.flow .arr{display:none}}
+@media print{nav,.copy{display:none}main{margin:0;max-width:none}.term{box-shadow:none}}
+</style>
+</head>
+<body>
+<nav id="toc"><div class="brand">🦞 gjc 왕초보 가이드</div></nav>
+<main>
+
+<h1>gjc(가재코드) 왕초보 완벽 가이드</h1>
+<p class="sub">설치 확인 → 로그인 → 모델·역할 설정 → 자동 실행(랄프톤 방식)까지 순서대로 따라 하는 한국어 안내서 · 기준 버전 <code>gjc 0.19.3</code> · 2026-11-05 작성 (0.19.3 업데이트 반영)</p>
+
+<figure><img src="gjc-가이드-images/hero.png" alt="Gajae-Code 히어로 이미지"><figcaption>공식 저장소 이미지 (assets/hero.png)</figcaption></figure>
+
+<div class="tip"><b>👻 Ghostty 터미널을 쓰신다면</b> Ghostty 설정(Option 키, 알림, 창 나누기)은 <a href="gjc-Ghostty-가이드.html">Ghostty에서 gjc 쓰기 가이드</a>를 먼저 보세요.</div>
+
+<div class="note"><b>이 문서를 읽는 법</b>
+<ul>
+<li>까만 터미널 그림 중 <span class="mock-label">화면 재현</span> 표시가 붙은 것은 gjc 소스 코드의 실제 메뉴 문구를 바탕으로 다시 그린 <b>예시 화면</b>입니다. 모델 목록, 색, 버전에 따라 실제 화면과 조금 다를 수 있습니다.</li>
+<li><span class="mock-label">실제 화면</span> 표시가 붙은 것은 실제로 찍은 스크린샷입니다.</li>
+<li>회색 상자의 명령은 오른쪽 위 <b>복사</b> 버튼으로 복사할 수 있습니다.</li>
+<li>gjc는 <b>베타</b> 단계입니다. 중요한 작업은 결과를 꼭 직접 확인하세요.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="concept">1. 먼저 알아둘 개념 10가지</h2>
+<p>설정 화면에서 헷갈리는 단어들입니다. 처음엔 훑어보고, 막힐 때 다시 와서 보세요.</p>
+
+<div class="grid">
+<div class="card"><h4>① gjc (가재코드)</h4><p>터미널에서 쓰는 AI 코딩 에이전트입니다. "이거 고쳐줘"라고 하면 코드를 읽고, 계획하고, 고치고, 검증까지 합니다. 명령어 이름이 <code>gjc</code>입니다.</p></div>
+<div class="card"><h4>② 프로바이더 (provider)</h4><p>AI 모델을 제공하는 회사나 서비스입니다. 예: <code>anthropic</code>(Claude), <code>openai-codex</code>(ChatGPT), <code>zai</code>(GLM). 모델 이름 앞에 붙습니다.</p></div>
+<div class="card"><h4>③ 구독 로그인 vs API 키</h4><p><b>구독(OAuth)</b>: 이미 내는 월 구독(Claude Max 등)으로 브라우저 로그인. 한도 안에서는 추가 요금이 없습니다.<br><b>API 키</b>: 쓴 만큼 과금되는 키를 붙여넣는 방식입니다.</p></div>
+<div class="card"><h4>④ 모델 (model)</h4><p>실제로 생각하는 AI입니다. <code>프로바이더/모델이름</code> 형식으로 씁니다. 예: <code>anthropic/claude-sonnet-5-5</code></p></div>
+<div class="card"><h4>⑤ 사고 수준 (thinking / effort)</h4><p>모델이 답하기 전에 얼마나 깊이 생각할지 정합니다. <code>minimal → low → medium → high → xhigh → max</code>. 높을수록 똑똑하지만 느리고 한도를 많이 씁니다. 모델마다 지원 범위가 다릅니다.</p></div>
+<div class="card"><h4>⑥ 역할 (role) 5개</h4><p><span class="badge b-def">DEFAULT</span> 대화 상대(메인)<br><span class="badge b-exe">EXECUTOR</span> 코드 작성<br><span class="badge b-arc">ARCHITECT</span> 구조 리뷰<br><span class="badge b-pln">PLANNER</span> 계획<br><span class="badge b-crt">CRITIC</span> 비판·검증</p></div>
+<div class="card"><h4>⑦ 프리셋 / 프로필</h4><p>역할 5개에 어떤 모델을 쓸지 <b>미리 묶어 둔 세트</b>입니다. 예: <code>codex-medium</code>, <code>claude-fable</code>. 하나 고르면 역할 설정이 한 번에 끝납니다.</p></div>
+<div class="card"><h4>⑧ 스킬 (skill)</h4><p>정해진 작업 절차입니다. 기본 4개: <code>deep-interview</code>(질문으로 요구 정리), <code>ralplan</code>(계획+비판), <code>ultragoal</code>(목표 단위 자동 실행), <code>autoresearch</code>(조사).</p></div>
+<div class="card"><h4>⑨ 세션 (session)</h4><p>한 번의 대화 기록입니다. 저장되어 있어서 <code>gjc -c</code>로 이어서 할 수 있습니다.</p></div>
+<div class="card"><h4>⑩ 워크트리 (worktree)</h4><p>원본 코드와 분리된 <b>작업용 복사 폴더</b>입니다. 자동 실행을 오래 돌릴 때 원본을 보호합니다. <code>gjc --worktree 이름</code></p></div>
+</div>
+
+<h3 id="concept-ralph">"랄프톤"과 gjc의 관계</h3>
+<p><b>랄프톤(Ralph-thon)</b>은 보통 "Ralph 루프"를 쓰는 해커톤을 부르는 말입니다. Ralph 루프는 에이전트에게 목표를 주고 <b>끝날 때까지 스스로 반복해서 실행하고 검증</b>하게 하는 방식입니다.</p>
+<div class="warn"><b>gjc에는 <code>ralph</code>라는 명령이 없습니다.</b>
+같은 목적(사람이 계속 붙어 있지 않아도 목표를 끝까지 밀고 가기)은 gjc에서 <b>deep-interview → ralplan → ultragoal</b> 흐름과 <b>자동 넘김 설정</b>(<code>gjc.ralplan.autoHandoff</code>)으로 만듭니다. 그 설정 순서는 <a href="#ralph">7장</a>에 있습니다.</div>
+
+<div class="flow">
+<div class="node ro"><b>deep-interview</b><small>질문으로 요구 정리<br>📖 읽기 전용</small></div><div class="arr">→</div>
+<div class="node ro" style="border-style:dashed"><b>autoresearch</b><small>(선택) 조사해서 결론 내기<br>📖 코드 변경 없음</small></div><div class="arr">→</div>
+<div class="node ro"><b>ralplan</b><small>계획 → 구조 리뷰 → 비판<br>📖 읽기 전용</small></div><div class="arr">→</div>
+<div class="node gate"><b>승인 게이트</b><small>사람이 승인<br>또는 자동 넘김 설정</small></div><div class="arr">→</div>
+<div class="node run"><b>ultragoal</b><small>목표별 실행·수정·검증·증거<br>✍️ 코드 변경</small></div>
+</div>
+
+<figure><img src="gjc-가이드-images/gajae-code-cheatsheet-ko_A4_p1.png" alt="공식 한국어 치트시트 1쪽"><figcaption>공식 한국어 치트시트 1쪽. 가운데 "2 · 계획 먼저, 변경은 그다음" 그림이 위 흐름입니다 (docs/cheatsheet, 제작: 이제현)</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="install">2. 설치 확인</h2>
+<ol class="steps">
+<li><b>터미널 열기</b><br><kbd>⌘ Command</kbd> + <kbd>Space</kbd> → <code>터미널</code> 입력 → Enter</li>
+<li><b>설치되어 있는지 확인</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc --version</code></pre></div>
+<code>gjc/0.19.3</code> 이상이 나오면 성공입니다. <code>command not found</code>가 나오면 아래 명령으로 <b>최신 정식 버전</b>을 설치하세요.
+<div class="code"><button class="copy">복사</button><pre><code>curl -fsSL https://raw.githubusercontent.com/Yeachan-Heo/gajae-code/main/scripts/install.sh -o gjc-install.sh
+sh gjc-install.sh</code></pre></div>
+<div class="warn"><b>⚠ 옛 버전을 쓰면 생기는 일 (실제로 겪은 오류)</b>
+README에 예시로 적힌 <code>v0.15.3</code>으로 고정해서 설치하면 <b>Claude 5.5 모델(Opus 5.5, Sonnet 5.5)이 프로그램 안에 없습니다</b>. 그러면 지정한 모델을 못 찾고 목록 맨 첫 모델인 <code>claude-3-5-sonnet-20240620</code>(서비스 종료됨)으로 시작해서 아래 오류가 납니다.
+<div class="code"><pre><code>Error: 404 {"type":"error","error":{"type":"not_found_error","message":"model: claude-3-5-sonnet-20240620"}}</code></pre></div>
+화면 아래 상태줄에 <code>Anthropic Sonnet 3.5</code>가 보이면 이 경우입니다. → 아래 3단계대로 업데이트하세요.</div></li>
+<li><b>최신 버전으로 올리기 (가장 중요)</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc update
+gjc --version     # gjc/0.19.3 이상인지 확인</code></pre></div>
+<div class="warn"><b>업데이트한 뒤에는 켜져 있던 gjc를 전부 끄고 다시 켜야 합니다</b>
+이미 켜져 있던 gjc 화면은 업데이트 후에도 <b>옛 프로그램으로 계속 돕니다</b>. 그 상태로 <code>/model</code>을 건드리면 옛 버전이 설정 파일을 다시 덮어쓸 수도 있습니다.
+<ol>
+<li>gjc가 떠 있는 터미널 탭마다 <kbd>Ctrl</kbd>+<kbd>D</kbd>로 종료 (아침부터 켜 둔 것도 포함)</li>
+<li>뒤에서 도는 보조 프로세스도 종료: <code>pkill -f "gjc sdk broker-internal"</code> (다음에 gjc를 켜면 새 버전으로 다시 시작됨)</li>
+<li>남은 gjc가 없는지 확인: <code>ps -ax | grep "[g]jc"</code> → 아무것도 안 나오면 OK</li>
+<li>프로젝트 폴더에서 <code>gjc</code>를 다시 실행</li>
+</ol></div></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="first">3. 처음 실행 + 화면을 한국어로 바꾸기</h2>
+<ol class="steps">
+<li><b>작업할 프로젝트 폴더로 이동</b>
+<div class="code"><button class="copy">복사</button><pre><code>cd ~/Desktop/내프로젝트</code></pre></div>
+gjc는 <b>지금 있는 폴더</b>를 작업 대상으로 봅니다. 홈 폴더(<code>~</code>)에서 바로 실행하면 안전을 위해 임시 폴더로 옮겨서 시작합니다.</li>
+<li><b>gjc 실행</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc</code></pre></div></li>
+<li><b>화면 언어를 한국어로 바꾸기 (선택)</b><br>gjc 밖의 일반 터미널에서:
+<div class="code"><button class="copy">복사</button><pre><code>gjc config set ui.language ko</code></pre></div>
+gjc 안에서는 <code>/settings</code> → Appearance(외관) 탭 → <b>Language</b> → <code>Korean (한국어)</code>로도 바꿀 수 있습니다. 되돌리려면 <code>gjc config set ui.language en</code>.</li>
+</ol>
+<div class="tip"><b>입력창 기본 조작</b>
+<ul>
+<li>한국어로 그냥 쓰고 Enter → 에이전트에게 요청</li>
+<li><code>/</code>로 시작 → 명령(예: <code>/login</code>, <code>/model</code>). <code>/</code>만 치면 자동완성 목록이 뜹니다.</li>
+<li><kbd>Esc</kbd> 작업 중단 · <kbd>Ctrl</kbd>+<kbd>P</kbd> 명령 팔레트 · <kbd>Ctrl</kbd>+<kbd>C</kbd> 입력 지우기 · <kbd>Ctrl</kbd>+<kbd>D</kbd> 종료</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="login">4. 로그인: 구독 플랜 또는 API 키 연결</h2>
+<figure><img src="gjc-가이드-images/coding-plans-banner.png" alt="지원 코딩 플랜 배너"><figcaption>gjc가 지원하는 코딩 플랜 (assets/coding-plans-banner.png)</figcaption></figure>
+
+<ol class="steps">
+<li><b>gjc 안에서 <code>/login</code> 입력</b>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — /login</span></div><div class="body"><span class="t-m">Select provider</span>  <span class="mock-label">화면 재현</span>
+
+<span class="t-sel">❯ Add custom provider</span>
+  anthropic            <span class="t-m">Claude Pro / Max (OAuth)</span>
+  openai-codex         <span class="t-m">ChatGPT Plus / Pro (OAuth, 브라우저)</span>
+  openai-codex-device  <span class="t-m">ChatGPT (기기 코드, 브라우저 없는 환경)</span>
+  cursor               <span class="t-m">Cursor (OAuth)</span>
+  github-copilot       <span class="t-m">GitHub Copilot (OAuth)</span>
+  zai                  <span class="t-m">Z.AI GLM Coding Plan (API 키)</span>
+  minimax-code         <span class="t-m">MiniMax Coding Plan (API 키)</span>
+  <span class="t-m">…</span></div></div>
+↑ ↓ 화살표로 고르고 Enter.</li>
+<li><b>방식에 따라 진행</b>
+<div class="tbl"><table>
+<tr><th>내가 쓰는 것</th><th>고를 항목</th><th>하는 일</th></tr>
+<tr><td>Claude Pro / Max</td><td><code>anthropic</code></td><td>브라우저가 열리면 Claude 로그인 → 허용</td></tr>
+<tr><td>ChatGPT Plus / Pro</td><td><code>openai-codex</code></td><td>브라우저 로그인 (SSH처럼 브라우저를 못 여는 환경이면 <code>openai-codex-device</code>)</td></tr>
+<tr><td>Cursor / Copilot / Kimi / xAI</td><td><code>cursor</code> / <code>github-copilot</code> / <code>kimi-code</code> / <code>xai</code></td><td>브라우저 로그인</td></tr>
+<tr><td>Google Gemini (구글 계정)</td><td><code>google-gemini-cli</code> 또는 <code>google-antigravity</code></td><td>브라우저에서 구글 로그인. 로그인해야 모델 목록에 Gemini가 나타납니다</td></tr>
+<tr><td>Google Gemini (API 키)</td><td>환경변수 <code>GEMINI_API_KEY</code></td><td><a href="https://aistudio.google.com/apikey">Google AI Studio</a>에서 키 발급 → <code>~/.zshrc</code>에 <code>export GEMINI_API_KEY=키</code> → 터미널 재시작</td></tr>
+<tr><td>GLM / MiniMax / OpenCode / Qwen 등</td><td><code>zai</code> / <code>minimax-code</code> / <code>opencode-go</code> / <code>qwen-portal</code></td><td>서비스 사이트에서 API 키 발급 → 붙여넣기</td></tr>
+</table></div></li>
+<li><b>여러 개 로그인해도 됩니다</b><br>Claude와 ChatGPT를 둘 다 로그인하면 역할마다 다른 회사 모델을 섞어 쓸 수 있습니다(5장). 로그인이 끝나면 gjc가 맞는 프리셋을 자동으로 추천합니다.</li>
+<li><b>확인</b> (gjc 밖에서)
+<div class="code"><button class="copy">복사</button><pre><code>gjc accounts list</code></pre></div></li>
+</ol>
+<div class="warn"><b>구독으로 쓰는데 요금이 나간다면</b>
+API 키 환경변수(예: <code>ANTHROPIC_API_KEY</code>)가 설정되어 있으면 구독 로그인보다 <b>우선</b> 적용됩니다. 구독으로만 쓰려면 그 환경변수를 지우고 실행하세요.</div>
+
+<!-- ============================================================ -->
+<h2 id="model">5. 모델 설정: 3가지 방법</h2>
+<p>모델 설정은 아래 셋 중 하나로 합니다. <b>왕초보는 A(프리셋)부터</b> 하세요. 역할마다 세밀하게 고르고 싶으면 B, 여러 PC에서 똑같이 쓰고 싶으면 C입니다.</p>
+<div class="grid">
+<div class="card"><h4>A. 프리셋 고르기 ⭐ 추천</h4><p><code>/model</code> 첫 화면에서 세트 하나 선택 → 역할 5개가 한 번에 설정</p></div>
+<div class="card"><h4>B. 역할별 직접 지정</h4><p><code>/model</code> → <b>Browse all models</b> → 모델 고르고 Enter → 역할 지정</p></div>
+<div class="card"><h4>C. 설정 파일</h4><p><code>~/.gjc/agent/config.yml</code>에 직접 적기 (복사·백업이 쉬움)</p></div>
+</div>
+
+<h3 id="model-a">A. 프리셋으로 한 번에 설정하기</h3>
+<ol class="steps">
+<li><b>gjc 안에서 <code>/model</code> 입력</b> (또는 <kbd>Ctrl</kbd>+<kbd>L</kbd>)</li>
+<li><b>첫 화면은 프리셋 목록입니다</b><br>프로바이더별로 묶여 있고, 로그인된 곳에는 ✓, 안 된 곳에는 ✗가 붙습니다. ← → 로 그룹을 펼치고 접고, ↑ ↓ 로 고릅니다. 글자를 치면 바로 모델 검색으로 넘어갑니다.
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — /model</span></div><div class="body"><span class="t-m">Model presets</span>  <span class="mock-label">화면 재현</span>
+
+  <span class="t-g">✓</span> <span class="t-b">ANTHROPIC</span>
+  <span class="t-sel">❯   claude-fable</span>
+  <span class="t-r">✗</span> <span class="t-b">CODEX</span>        <span class="t-m">codex-eco · codex-medium · codex-pro · …</span>
+  <span class="t-r">✗</span> <span class="t-b">GLM</span>          <span class="t-m">glm-eco · glm-medium · glm-pro</span>
+  <span class="t-m">…</span>
+  <span class="t-a">Browse all models</span></div></div></li>
+<li><b>프리셋에서 Enter → 역할 미리보기 확인</b><br>어떤 역할에 어떤 모델이 들어가는지 보여 주고, 적용 범위를 고르게 합니다.
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — preset</span></div><div class="body"><span class="t-m">claude-fable</span>  <span class="mock-label">화면 재현</span>
+  <span class="t-g">DEFAULT  </span>  anthropic/claude-fable-5-1 <span class="t-m">(xhigh)</span>
+  <span class="t-a">EXECUTOR </span>  anthropic/claude-sonnet-5-5
+  <span class="t-m">ARCHITECT</span>  anthropic/claude-fable-5-1 <span class="t-m">(xhigh)</span>
+  <span class="t-y">PLANNER  </span>  anthropic/claude-fable-5-1 <span class="t-m">(low)</span>
+  <span class="t-r">CRITIC   </span>  anthropic/claude-fable-5-1 <span class="t-m">(high)</span>
+
+<span class="t-sel">❯ Apply for this session</span>   <span class="t-m">← 이번 대화에만</span>
+  Set as default           <span class="t-m">← 앞으로 계속</span></div></div>
+<b>처음엔 <code>Apply for this session</code>으로 써 보고</b>, 마음에 들면 <code>Set as default</code>를 고르세요.</li>
+</ol>
+
+<div class="tbl"><table>
+<tr><th>내 구독</th><th>추천 프리셋</th><th>설명</th></tr>
+<tr><td>Claude Max</td><td><code>claude-fable</code></td><td>Fable 5.1 중심, 코드 작성(EXECUTOR)은 Sonnet 5.5. Fable 5.1은 Anthropic 공식 API에서만 동작합니다</td></tr>
+<tr><td>ChatGPT Plus/Pro</td><td><code>codex-eco</code> / <code>codex-medium</code> / <code>codex-pro</code></td><td>eco는 가볍고 한도 절약, pro는 가장 깊게 생각</td></tr>
+<tr><td>Claude + ChatGPT 둘 다</td><td><code>opus-codex</code>, <code>fable-opus-codex</code></td><td>회사를 섞어서 PLANNER와 CRITIC이 서로 다른 시각으로 검토</td></tr>
+<tr><td>GLM / Kimi / MiniMax / Grok / Cursor</td><td><code>glm-eco</code>, <code>glm-medium</code>, <code>glm-pro</code> 등</td><td>이름 규칙이 같습니다: eco &lt; medium &lt; pro</td></tr>
+</table></div>
+<p>터미널에서 바로 적용할 수도 있습니다:</p>
+<div class="code"><button class="copy">복사</button><pre><code>gjc --mpreset codex-medium            # 이번 실행에만
+gjc --mpreset codex-medium --default  # 기본값으로 저장</code></pre></div>
+
+<h3 id="model-b">B. Browse all models에서 역할별로 직접 지정하기</h3>
+<p>보내 주신 스크린샷이 바로 이 화면입니다. <code>/model</code> → 맨 아래 <b>Browse all models</b>로 들어가면 나옵니다.</p>
+<figure><img src="gjc-가이드-images/model-browser.png" alt="Browse all models 실제 화면"><figcaption><span class="mock-label">실제 화면</span> Browse all models. 모델 옆 색 배지는 그 모델이 지금 맡은 역할이고, 괄호는 사고 수준입니다</figcaption></figure>
+
+<div class="tbl"><table>
+<tr><th>화면 요소</th><th>뜻</th></tr>
+<tr><td><code>Models: ALL  CANONICAL  ANTHROPIC  LLAMA.CPP …</code></td><td>목록을 어떤 기준으로 보여 줄지 고르는 탭입니다. <kbd>Tab</kbd> 또는 ← →로 이동합니다. 탭별 뜻은 <a href="#model-tabs">바로 아래 표</a>를 보세요</td></tr>
+<tr><td><code>&gt; ▌</code></td><td>검색창입니다. <code>opus</code>처럼 치면 바로 걸러집니다</td></tr>
+<tr><td><code>claude-sonnet-5-5 [1] → anthropic/claude-sonnet-5-5</code></td><td>왼쪽은 모델 이름, <code>[1]</code>은 이 모델을 제공하는 곳의 수, 화살표 오른쪽은 실제로 쓰일 <code>프로바이더/모델</code>입니다</td></tr>
+<tr><td><span class="badge b-def">DEFAULT</span> <code>(medium)</code></td><td>메인 대화 모델이 Sonnet 5.5이고 사고 수준이 medium이라는 뜻</td></tr>
+<tr><td><span class="badge b-arc">ARCHITECT</span> <code>(xhigh)</code> <span class="badge b-pln">PLANNER</span> <code>(low)</code> <span class="badge b-crt">CRITIC</span> <code>(high)</code></td><td>Opus 5가 구조 리뷰(xhigh), 계획(low), 비판(high)을 맡고 있다는 뜻. EXECUTOR 배지가 어디에도 없으면 DEFAULT 모델을 그대로 물려받습니다</td></tr>
+</table></div>
+
+<h3 id="model-tabs">맨 위 탭 7개는 각각 무엇인가요?</h3>
+<p><code>Models:</code> 줄은 <b>설정하는 곳이 아니라 목록을 어떤 기준으로 보여 줄지 고르는 탭</b>입니다. 어느 탭에서 고르든 역할 지정 방법은 같습니다. <b>Claude 구독만 쓴다면 ANTHROPIC 탭만 보면 되고, 나머지는 무시해도 됩니다.</b></p>
+<div class="tbl"><table>
+<tr><th>탭</th><th>보여 주는 것</th><th>나에게 필요한가</th></tr>
+<tr><td><b>ALL</b></td><td>등록된 모든 모델 (회사 모델과 로컬 모델 전부)</td><td>전체 목록. 검색할 때만</td></tr>
+<tr><td><b>CANONICAL</b></td><td>같은 모델을 회사 구분 없이 <b>하나로 묶은</b> 목록. 예: Opus 5.5를 여러 곳에서 제공해도 한 줄로 보임</td><td>여러 회사에 로그인했을 때 유용</td></tr>
+<tr><td><b>ANTHROPIC</b></td><td>로그인한 Anthropic(Claude)의 모델만</td><td>⭐ Claude 구독자는 여기</td></tr>
+<tr><td><b>LLAMA.CPP</b></td><td>내 컴퓨터에서 llama.cpp로 돌리는 모델 (<code>127.0.0.1:8080</code>)</td><td rowspan="4">로컬 모델을 안 쓰면 무시.<br>gjc가 기본으로 찾아보는 자리라서 항상 탭이 보이지만, 해당 프로그램을 설치해서 켜 두지 않았다면 비어 있습니다. 무료이고 인터넷이 필요 없지만 성능은 Claude보다 많이 낮습니다</td></tr>
+<tr><td><b>LM STUDIO</b></td><td>LM Studio 앱으로 돌리는 모델 (<code>127.0.0.1:1234</code>)</td></tr>
+<tr><td><b>OLLAMA</b></td><td>Ollama로 돌리는 모델 (<code>127.0.0.1:11434</code>)</td></tr>
+<tr><td><b>OMLX</b></td><td>oMLX(Apple Silicon 맥 전용)로 돌리는 모델</td></tr>
+</table></div>
+<p>ChatGPT 등 다른 회사에 로그인하면 그 회사 탭(예: OPENAI-CODEX)이 새로 생깁니다.</p>
+
+<div class="note"><b>CANONICAL에서 고를 때와 회사 탭에서 고를 때의 차이</b>
+<ul>
+<li><b>회사 탭(ANTHROPIC 등)에서 고르면</b> <code>anthropic/claude-opus-5-5</code>처럼 <b>회사까지 고정</b>해서 저장합니다.</li>
+<li><b>CANONICAL에서 고르면</b> "Opus 5.5"라는 <b>모델만 저장</b>하고, 제공하는 곳이 여러 개면 gjc가 알아서 고릅니다. 구독 로그인(OAuth)한 곳이 우선입니다.</li>
+<li><b>Claude 하나만 쓴다면 결과가 같습니다.</b> 헷갈리면 회사 탭을 쓰세요.</li>
+</ul></div>
+
+<h3 id="model-recipe">따라 하기: Claude 구독 기준 역할 5개 설정</h3>
+<ol class="steps">
+<li><b>탭 이동</b><br>gjc 안에서 <code>/model</code> → <b>Browse all models</b> → <kbd>Tab</kbd>을 눌러 <b>ANTHROPIC</b> 탭으로 이동합니다.</li>
+<li><b>DEFAULT와 EXECUTOR = Sonnet 5.5</b><br>검색창에 <code>sonnet-5-5</code> → <code>claude-sonnet-5-5</code>에서 Enter → <b>Set as DEFAULT</b> → <code>medium</code>.<br>다시 Enter → <b>Set as EXECUTOR</b> → <code>medium</code>.</li>
+<li><b>ARCHITECT, PLANNER, CRITIC = Opus 5.5</b><br>검색창에 <code>opus-5-5</code> → <code>claude-opus-5-5</code>에서 Enter → <b>Set as ARCHITECT</b> → <code>xhigh</code>.<br>같은 모델로 <b>Set as PLANNER</b> → <code>high</code>, <b>Set as CRITIC</b> → <code>high</code>.</li>
+<li><b>확인하고 닫기</b><br>배지가 아래처럼 붙어 있으면 끝입니다. <kbd>Esc</kbd>로 닫습니다.
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — Browse all models · ANTHROPIC</span></div><div class="body"><span class="t-sel">❯</span> claude-sonnet-5-5 <span class="t-m">[1] → anthropic/claude-sonnet-5-5</span> <span class="badge b-def">DEFAULT</span> <span class="t-m">(medium)</span> <span class="badge b-exe">EXECUTOR</span> <span class="t-m">(medium)</span>  <span class="mock-label">화면 재현</span>
+  claude-opus-5-5   <span class="t-m">[1] → anthropic/claude-opus-5-5</span>   <span class="badge b-arc">ARCHITECT</span> <span class="t-m">(xhigh)</span> <span class="badge b-pln">PLANNER</span> <span class="t-m">(high)</span> <span class="badge b-crt">CRITIC</span> <span class="t-m">(high)</span></div></div></li>
+</ol>
+<div class="tip"><b>더 쉬운 방법</b> 이 과정이 번거로우면 <code>/model</code> 첫 화면(프리셋)의 ANTHROPIC 그룹에서 <code>claude-fable</code> 하나만 골라도 역할 5개가 한 번에 설정됩니다. 그 경우 역할 대부분은 Fable 5.1이 맡고, 코드 작성(EXECUTOR)은 Sonnet 5.5가 맡습니다.</div>
+<div class="note"><b>스크린샷처럼 Opus 5에 역할이 붙어 있다면</b> 같은 목록에 더 새 버전인 <code>claude-opus-5-5</code>가 있습니다. 위 3단계대로 옮기는 걸 추천합니다.</div>
+
+<h3 id="model-menu">역할 지정 메뉴 자세히 보기</h3>
+<ol class="steps">
+<li><b>↑ ↓ 로 모델을 고르고 Enter</b><br>역할 지정 메뉴가 열립니다. 각 줄 끝에 <b>지금 설정값(now:)</b>이 보입니다.
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — Browse all models</span></div><div class="body">  <span class="t-m">Model Name: Claude Opus 5.5</span>  <span class="mock-label">화면 재현</span>
+
+  <span class="t-m">Action for: claude-opus-5-5</span>
+
+<span class="t-sel">❯ Set as DEFAULT (Default) — now: anthropic/claude-sonnet-5-5 (medium)</span>
+  Set as EXECUTOR (Executor) — now: inherits default
+  Set as ARCHITECT (Architect) — now: anthropic/claude-opus-5 (xhigh)
+  Set as PLANNER (Planner) — now: anthropic/claude-opus-5 (low)
+  Set as CRITIC (Critic) — now: anthropic/claude-opus-5 (high)
+  Set as IMAGE (Image) — now: …
+  Set for all role agents     <span class="t-m">← EXECUTOR~CRITIC 4개 한 번에</span>
+  Set for all targets         <span class="t-m">← DEFAULT 포함 전부 한 번에</span></div></div></li>
+<li><b>역할을 고르면 사고 수준 메뉴가 나옵니다</b><br>그 모델이 지원하는 수준만 보입니다. Claude 모델은 <code>minimal · low · medium · high · xhigh</code>를 지원합니다.
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — thinking</span></div><div class="body"><span class="t-m">Thinking level for ARCHITECT</span>  <span class="mock-label">화면 재현</span>
+  minimal
+  low
+  medium
+  high
+<span class="t-sel">❯ xhigh</span></div></div></li>
+<li><b>배지가 바뀌었는지 확인하고 <kbd>Esc</kbd>로 닫기</b></li>
+</ol>
+
+<h3 id="model-pick">역할별 모델·사고 수준 고르는 법</h3>
+<div class="tbl"><table>
+<tr><th>역할</th><th>하는 일</th><th>추천 성향</th><th>Claude Max 예시</th></tr>
+<tr><td><span class="badge b-def">DEFAULT</span></td><td>나와 대화, 전체 지휘</td><td>빠르고 무난한 모델 · medium</td><td><code>claude-sonnet-5-5:medium</code></td></tr>
+<tr><td><span class="badge b-exe">EXECUTOR</span></td><td>실제 코드 작성 (유일하게 파일 수정)</td><td>코딩 잘하고 빠른 모델 · medium</td><td><code>claude-sonnet-5-5:medium</code></td></tr>
+<tr><td><span class="badge b-arc">ARCHITECT</span></td><td>구조·설계 리뷰 (읽기 전용)</td><td>가장 똑똑한 모델 · xhigh</td><td><code>claude-opus-5-5:xhigh</code></td></tr>
+<tr><td><span class="badge b-pln">PLANNER</span></td><td>작업 순서·검증 기준 설계</td><td>똑똑한 모델 · medium~high</td><td><code>claude-opus-5-5:high</code></td></tr>
+<tr><td><span class="badge b-crt">CRITIC</span></td><td>계획 비판, 빈틈 찾기</td><td>똑똑한 모델 · high. 가능하면 <b>다른 회사</b> 모델</td><td><code>claude-opus-5-5:high</code></td></tr>
+</table></div>
+<div class="tip"><b>사고 수준 고르는 감각</b>
+<ul>
+<li><code>low</code>: 간단한 수정, 빠른 응답, 한도 절약</li>
+<li><code>medium</code>: 일상 작업 기본값</li>
+<li><code>high</code> / <code>xhigh</code>: 설계, 어려운 버그, 리뷰</li>
+<li><code>max</code>: 일부 모델만 지원합니다. 정말 어려운 문제에만 쓰세요</li>
+<li>대화 중 <kbd>Shift</kbd>+<kbd>Tab</kbd>으로 DEFAULT의 사고 수준을 바로 바꿀 수 있습니다.</li>
+<li>한도가 빨리 닳으면 ARCHITECT와 CRITIC을 한 단계 낮추는 것부터 해 보세요.</li>
+</ul></div>
+
+<h3 id="model-gemini">Gemini 쓰기: 구글 계정(Antigravity) 연결과 Argon</h3>
+<p>Gemini는 <code>/login</code>에서 <code>google-antigravity</code>(또는 <code>google-gemini-cli</code>)를 골라 <b>구글 계정으로 로그인</b>하면 모델 목록에 나타납니다. 로그인하면 Browse all models에 <b>GOOGLE-ANTIGRAVITY</b> 탭이 생깁니다.</p>
+<div class="code"><button class="copy">복사</button><pre><code>gjc accounts list    # anthropic 과 google-antigravity 두 줄이 보이면 둘 다 연결된 것</code></pre></div>
+
+<div class="warn"><b>Argon(Gemini 4 Argon)이 목록에 없다면 → gjc가 옛 버전입니다</b>
+<ul>
+<li>gjc <b>0.15.3</b>에서는 구글 계정(Antigravity) 목록에 Argon이 없었습니다. <b>0.19.3</b>으로 업데이트한 뒤에는 <code>gemini-4-argon-high</code>, <code>-medium</code>, <code>-low</code> 3개가 나타났습니다 (2026-11-05 확인).</li>
+<li>목록에 Gemini가 21개쯤이고 Argon이 없으면 옛 버전 화면입니다. <a href="#install">2장 3단계</a>대로 업데이트하고 <b>gjc를 전부 껐다 다시 켜세요</b>.</li>
+<li>예전에 "상위(Ultra) 플랜에서만 열리는 것 같다"고 적었던 추정은 틀렸습니다. 원인은 gjc 버전이었습니다.</li>
+</ul></div>
+
+<p><b>구글 계정(Antigravity)으로 쓸 수 있는 주요 모델</b> (gjc 0.19.3, 2026-11-05에 "OK라고만 답해" 요청으로 직접 확인)</p>
+<div class="tbl"><table>
+<tr><th>모델</th><th>결과</th><th>메모</th></tr>
+<tr><td><code>gemini-4-argon-high</code> (Gemini 4 Argon)</td><td>✅ 응답함</td><td>⭐ <b>CRITIC 추천</b>. 1M 문맥, 사고 수준 low~high</td></tr>
+<tr><td><code>gemini-4-argon-medium</code> / <code>-low</code></td><td>(같은 모델의 가벼운 버전)</td><td>한도를 아낄 때</td></tr>
+<tr><td><code>google-antigravity/claude-sonnet-5-5-medium</code></td><td>✅ 응답함</td><td>Antigravity 할당량으로 쓰는 Claude. 예비 모델로 좋음</td></tr>
+<tr><td><code>gemini-pro-agent</code> (Gemini 3.1 Pro High)</td><td>❌ 404 오류</td><td>목록에는 보이지만 실제로는 "Requested entity was not found". <b>쓰지 마세요</b></td></tr>
+<tr><td><code>gemini-3.1-pro-low</code></td><td>❌ 404 오류</td><td>쓰지 마세요</td></tr>
+<tr><td><code>gemini-3-pro-high</code></td><td>❌ 서비스 종료</td><td>"Gemini 3 Pro is no longer available"</td></tr>
+</table></div>
+<div class="note"><b>목록에 보인다고 다 쓸 수 있는 건 아닙니다</b> 모델을 고른 뒤 간단한 질문을 하나 해서 응답이 오는지 꼭 확인하세요. 터미널에서 바로 시험하려면:
+<div class="code"><button class="copy">복사</button><pre><code>gjc -p --no-session --model google-antigravity/gemini-4-argon-high "Reply with exactly: OK"</code></pre></div>
+<code>OK</code>가 나오면 쓸 수 있는 모델입니다.</div>
+
+<div class="tbl"><table>
+<tr><th>다른 방법으로 Argon 쓰기</th><th>하는 일</th><th>비용</th></tr>
+<tr><td>Gemini API 키</td><td><a href="https://aistudio.google.com/apikey">Google AI Studio</a>에서 키 발급 → <code>echo 'export GEMINI_API_KEY=키' &gt;&gt; ~/.zshrc</code> → 터미널 다시 열기 → <code>google/gemini-4-argon</code> 선택</td><td>쓴 만큼 과금</td></tr>
+<tr><td>GitHub Copilot 구독</td><td><code>/login</code> → <code>github-copilot</code> → <code>github-copilot/gemini-4-argon</code> 선택</td><td>Copilot 구독 한도 안</td></tr>
+</table></div>
+
+<h3 id="model-mix">⭐ 따라 하기: Claude + Gemini 추천 설정 (두 계정 모두 로그인한 경우)</h3>
+<p>Claude(<code>anthropic</code>)와 구글 계정(<code>google-antigravity</code>)이 둘 다 로그인되어 있을 때 추천하는 조합입니다. <b>코드를 쓰는 쪽은 Claude, 비판(CRITIC)은 Gemini</b>로 나눕니다.</p>
+<div class="tbl"><table>
+<tr><th>순서</th><th>역할</th><th>모델 (탭)</th><th>사고 수준</th><th>이유</th></tr>
+<tr><td>1</td><td><span class="badge b-def">DEFAULT</span></td><td><code>claude-sonnet-5-5</code> (ANTHROPIC)</td><td>medium</td><td>빠르고 무난한 대화 상대</td></tr>
+<tr><td>2</td><td><span class="badge b-exe">EXECUTOR</span></td><td><code>claude-sonnet-5-5</code> (ANTHROPIC)</td><td>medium</td><td>코딩 잘하고 빠름</td></tr>
+<tr><td>3</td><td><span class="badge b-arc">ARCHITECT</span></td><td><code>claude-opus-5-5</code> (ANTHROPIC)</td><td>xhigh</td><td>가장 똑똑한 모델로 구조 리뷰</td></tr>
+<tr><td>4</td><td><span class="badge b-pln">PLANNER</span></td><td><code>claude-opus-5-5</code> (ANTHROPIC)</td><td>high</td><td>계획은 꼼꼼하게</td></tr>
+<tr><td>5</td><td><span class="badge b-crt">CRITIC</span></td><td><code>gemini-4-argon-high</code> (GOOGLE ANTIGRAVITY)</td><td>high</td><td>다른 회사 모델이 비판해야 빈틈을 잘 찾음</td></tr>
+</table></div>
+
+<ol class="steps">
+<li><b>모델 화면 열기</b>
+<ul>
+<li>프로젝트 폴더에서 <code>gjc</code> 실행 → 입력창에 <code>/model</code> → Enter</li>
+<li>첫 화면(프리셋 목록) 맨 아래 <b>Browse all models</b>로 ↓를 눌러 내려가서 Enter</li>
+<li><kbd>Tab</kbd>을 몇 번 눌러 위쪽 탭 줄에서 <b>ANTHROPIC</b>에 불이 들어오게 합니다</li>
+</ul></li>
+<li><b>DEFAULT = Sonnet 5.5 (medium)</b>
+<ul>
+<li>키보드로 <code>sonnet-5-5</code> 입력 → 목록이 걸러짐</li>
+<li><code>claude-sonnet-5-5</code>에 커서(❯)가 있는지 확인 → Enter</li>
+<li><b>Set as DEFAULT (Default)</b> → Enter → <b>medium</b> → Enter</li>
+</ul></li>
+<li><b>EXECUTOR = Sonnet 5.5 (medium)</b>
+<ul>
+<li>커서가 그대로 <code>claude-sonnet-5-5</code>에 있으면 다시 Enter</li>
+<li>↓로 <b>Set as EXECUTOR (Executor)</b> → Enter → <b>medium</b> → Enter</li>
+</ul></li>
+<li><b>ARCHITECT = Opus 5.5 (xhigh)</b>
+<ul>
+<li><kbd>Backspace</kbd>를 여러 번 눌러 검색어 <code>sonnet-5-5</code> 지우기</li>
+<li><code>opus-5-5</code> 입력 → <code>claude-opus-5-5</code>에서 Enter. 바로 옆의 <code>claude-opus-5</code>(숫자 5만 있는 것)와 헷갈리지 마세요</li>
+<li><b>Set as ARCHITECT (Architect)</b> → Enter → <b>xhigh</b> → Enter</li>
+</ul></li>
+<li><b>PLANNER = Opus 5.5 (high)</b>
+<ul>
+<li>같은 <code>claude-opus-5-5</code>에서 Enter</li>
+<li><b>Set as PLANNER (Planner)</b> → Enter → <b>high</b> → Enter</li>
+</ul></li>
+<li><b>CRITIC = Gemini 4 Argon (high)</b>
+<ul>
+<li><kbd>Backspace</kbd>로 검색어 지우기</li>
+<li><kbd>Tab</kbd>으로 탭 줄에서 <b>GOOGLE ANTIGRAVITY</b> 탭으로 이동 (화면에서 탭 이름이 비슷하게 보일 수 있음)</li>
+<li><code>argon</code> 입력 → <code>gemini-4-argon-high</code>에서 Enter. <code>argon</code>을 쳐도 아무것도 안 나오면 gjc가 옛 버전입니다 → <a href="#install">2장 3단계</a></li><li>⚠ 맨 위에 보이는 <code>gemini-pro-agent</code>는 고르지 마세요 (404 오류)</li>
+<li><b>Set as CRITIC (Critic)</b> → Enter → <b>high</b> → Enter</li>
+</ul></li>
+<li><b>확인하고 닫기</b>
+<ul>
+<li><kbd>Esc</kbd>로 닫았다가, 다시 <code>/model</code> → Browse all models → <b>ALL</b> 탭에서 배지 확인</li>
+</ul>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — Browse all models · ALL</span></div><div class="body">  claude-sonnet-5-5  <span class="badge b-def">DEFAULT</span> <span class="t-m">(medium)</span> <span class="badge b-exe">EXECUTOR</span> <span class="t-m">(medium)</span>  <span class="mock-label">화면 재현</span>
+  claude-opus-5-5    <span class="badge b-arc">ARCHITECT</span> <span class="t-m">(xhigh)</span> <span class="badge b-pln">PLANNER</span> <span class="t-m">(high)</span>
+  gemini-4-argon-high <span class="badge b-crt">CRITIC</span> <span class="t-m">(high)</span></div></div>
+이렇게 붙어 있으면 성공입니다. <kbd>Esc</kbd>로 닫습니다.</li>
+<li><b>저장됐는지 확인 (선택)</b><br>Ghostty에서 <kbd>⌘D</kbd>로 오른쪽 칸을 열고:
+<div class="code"><button class="copy">복사</button><pre><code>gjc config get modelRoles
+gjc config get task.agentModelOverrides</code></pre></div>
+위 표와 같은 모델 이름이 보이면 저장된 것입니다.</li>
+</ol>
+
+<div class="tbl"><table>
+<tr><th>막힐 때</th><th>해결</th></tr>
+<tr><td>검색해도 모델이 안 나옴</td><td>탭이 다른 회사에 가 있을 수 있습니다. <b>ALL</b> 탭에서 검색하세요</td></tr>
+<tr><td>사고 수준 메뉴가 안 뜸</td><td>그 모델이 그 역할에서 기본 수준을 물려받는 경우입니다. 그냥 넘어가도 됩니다</td></tr>
+<tr><td>잘못 지정함</td><td>원하는 모델에서 Enter → 같은 역할로 다시 지정하면 덮어씁니다</td></tr>
+<tr><td>메뉴로 하기 번거로움</td><td>아래 C처럼 <code>~/.gjc/agent/config.yml</code>에 붙여넣어도 결과가 같습니다 (기존 내용과 같은 항목이 겹치지 않게 주의)</td></tr>
+</table></div>
+<div class="code"><button class="copy">복사</button><pre><code># ~/.gjc/agent/config.yml — Claude + Gemini 추천 조합
+modelRoles:
+  default: anthropic/claude-sonnet-5-5:medium
+task:
+  agentModelOverrides:
+    executor: anthropic/claude-sonnet-5-5:medium
+    architect: anthropic/claude-opus-5-5:xhigh
+    planner: anthropic/claude-opus-5-5:high
+    critic: google-antigravity/gemini-4-argon-high:high</code></pre></div>
+<div class="tip"><b>다음 단계</b> 설정이 끝나면 간단한 질문을 하나 해서 응답이 오는지 확인한 뒤, <a href="#ralph">7장</a>의 <code>/skill:deep-interview</code> → <code>/skill:ralplan</code> 순서로 넘어가세요.</div>
+
+<h3 id="model-c">C. 설정 파일로 지정하기</h3>
+<p>파일 위치는 <code>~/.gjc/agent/config.yml</code>입니다(없으면 만들면 됩니다). 형식은 <code>프로바이더/모델:사고수준</code>입니다.</p>
+<div class="code"><button class="copy">복사</button><pre><code># ~/.gjc/agent/config.yml — Claude Max 예시
+modelRoles:
+  default: anthropic/claude-sonnet-5-5:medium
+task:
+  agentModelOverrides:
+    executor: anthropic/claude-sonnet-5-5:medium
+    architect: anthropic/claude-opus-5-5:xhigh
+    planner: anthropic/claude-opus-5-5:high
+    critic: anthropic/claude-opus-5-5:high</code></pre></div>
+<p>예비 모델도 목록으로 줄 수 있습니다. 앞의 모델이 한도 초과나 오류로 막히면 다음 모델로 넘어갑니다:</p>
+<div class="code"><button class="copy">복사</button><pre><code>task:
+  agentModelOverrides:
+    architect:
+      - anthropic/claude-opus-5-5:xhigh
+      - google-antigravity/claude-opus-5-5-high   # Claude 구독 한도가 막히면 Antigravity 할당량으로
+    critic:
+      - google-antigravity/gemini-4-argon-high:high  # 다른 회사(Gemini)가 비판
+      - anthropic/claude-opus-5-5:high            # Gemini가 막히면 Claude로</code></pre></div>
+<p>확인 명령 (gjc 밖에서):</p>
+<div class="code"><button class="copy">복사</button><pre><code>gjc config get modelRoles
+gjc config get task.agentModelOverrides
+gjc --list-models opus       # 쓸 수 있는 모델 이름 검색</code></pre></div>
+<div class="warn"><b>주의</b> YAML은 들여쓰기(스페이스 2칸)가 틀리면 동작하지 않습니다. 특히 <code>~/.gjc/agent/models.yml</code>은 한 군데만 틀려도 파일 전체가 무시되니, 고친 뒤 <code>gjc --list-models</code>로 꼭 확인하세요.</div>
+
+<!-- ============================================================ -->
+<h2 id="run">6. 실행 방법 고르기</h2>
+<div class="tbl"><table>
+<tr><th>명령</th><th>언제</th><th>설명</th></tr>
+<tr><td><code>gjc</code></td><td>평소</td><td>현재 폴더에서 대화형 실행</td></tr>
+<tr><td><code>gjc "질문"</code></td><td>첫 요청을 바로</td><td>시작하면서 첫 메시지를 보냄</td></tr>
+<tr><td><code>gjc -p "질문"</code></td><td>한 번만 묻고 끝</td><td>대화창 없이 답만 출력하고 종료 (스크립트용)</td></tr>
+<tr><td><code>gjc -c</code></td><td>어제 하던 것 이어서</td><td>이 폴더의 직전 세션 계속</td></tr>
+<tr><td><code>gjc -r</code></td><td>예전 대화 골라서</td><td>세션 목록에서 선택</td></tr>
+<tr><td><code>gjc --worktree 이름</code></td><td>⭐ 자동 실행·큰 변경</td><td>분리된 작업 폴더(<code>.worktrees/</code>)에서 실행 → 원본 보호</td></tr>
+<tr><td><code>gjc --tmux</code></td><td>⭐ 오래 돌릴 때</td><td>tmux 안에서 실행 → 터미널 창을 닫아도 계속 실행</td></tr>
+<tr><td><code>gjc --tmux --worktree 이름</code></td><td>⭐⭐ 랄프톤식 자동 실행</td><td>위 두 개를 합친 것. 가장 안전한 장시간 실행</td></tr>
+<tr><td><code>gjc @화면.png "이거 고쳐줘"</code></td><td>이미지와 함께</td><td>파일 앞에 <code>@</code></td></tr>
+<tr><td><code>gjc --model opus --thinking high</code></td><td>이번만 다른 모델</td><td>줄인 이름도 됩니다</td></tr>
+</table></div>
+<div class="note"><b>준비물</b>
+<ul>
+<li><code>--tmux</code>를 쓰려면 tmux가 필요합니다: <code>brew install tmux</code>. 다시 붙을 때는 <code>gjc --tmux --continue</code>.</li>
+<li><code>--worktree</code>를 쓰면 프로젝트 안에 <code>.worktrees/</code> 폴더가 생깁니다. git이 무시하도록 <code>.gitignore</code>에 <code>.worktrees/</code> 한 줄을 추가하세요.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="ralph">7. 랄프톤식 자동 실행 설정 순서 (핵심)</h2>
+<p>목표: <b>요구사항만 정리해 주면 계획 → 검토 → 실행 → 검증을 사람 승인 없이 끝까지 진행</b>하게 만들기.</p>
+
+<h3 id="ralph-choice">먼저 고르기: 반자동 vs 완전 자동</h3>
+<div class="tbl"><table>
+<tr><th></th><th>반자동 (기본값, 왕초보 추천)</th><th>완전 자동 (랄프톤 방식)</th></tr>
+<tr><td>설정</td><td><code>gjc.ralplan.autoHandoff = off</code></td><td><code>gjc.ralplan.autoHandoff = ultragoal</code></td></tr>
+<tr><td>계획이 끝나면</td><td>"승인할까요?" 질문이 뜨고 내가 고름</td><td>질문 없이 바로 ultragoal 실행 시작</td></tr>
+<tr><td>장점</td><td>계획을 보고 고칠 수 있어 안전</td><td>자리를 비워도 끝까지 진행</td></tr>
+<tr><td>단점</td><td>승인할 때 자리에 있어야 함 (폰 알림으로 해결 가능)</td><td>계획이 틀려도 그대로 실행 → <b>반드시 worktree에서</b></td></tr>
+</table></div>
+<div class="tip"><b>추천</b> 처음 2~3번은 반자동으로 계획이 어떻게 나오는지 보고, 익숙해지면 완전 자동으로 바꾸세요. deep-interview에서 질문에 충실히 답할수록 완전 자동의 결과도 좋아집니다.</div>
+
+<h3 id="ralph-setup">설정 순서 (처음 한 번)</h3>
+<ol class="steps">
+<li><b>로그인과 모델 설정 끝내기</b><br>4장 <code>/login</code>, 5장 모델 설정을 먼저 합니다. 자동 실행은 오래 돌기 때문에 <b>한도가 넉넉한 구독</b>이 좋고, 예비 모델(5장 C)을 넣어 두면 중간에 멈출 일이 줄어듭니다.</li>
+<li><b>기본 워크플로 스킬이 제대로 있는지 확인</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc skills list
+gjc setup defaults --check</code></pre></div>
+<code>deep-interview</code>, <code>ralplan</code>, <code>ultragoal</code>, <code>autoresearch</code> 4개가 보이면 됩니다.</li>
+<li><b>goal 모드가 켜져 있는지 확인</b> (기본값은 켜짐)
+<div class="code"><button class="copy">복사</button><pre><code>gjc config get goal.enabled          # true 이면 OK
+gjc config set goal.enabled true     # false 라면 켜기</code></pre></div>
+goal 모드는 ultragoal이 "지금 목표"를 붙잡고, 턴이 끝나도 이어서 진행하게 해 주는 기능입니다.</li>
+<li><b>(완전 자동만) 계획 확정 후 자동 넘김 켜기</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc config set gjc.ralplan.autoHandoff ultragoal</code></pre></div>
+되돌리기: <code>gjc config set gjc.ralplan.autoHandoff off</code><br>
+안전장치: 계획이 막히면(planning stuck) 이 설정이 켜져 있어도 <b>자동 실행하지 않고 멈춥니다</b>.</li>
+<li><b>(선택) 끈기 조절</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc config set gjc.ultragoal.nudgeBudget 10    # 목표 하나당 다시 밀어붙이는 횟수 (기본 10)
+gjc config set gjc.ralplan.maxIterations 5      # 계획-비판 반복 최대 횟수 (기본 5, 최대 20)</code></pre></div>
+<code>nudgeBudget</code>을 올리면 더 끈질기게 시도하지만 한도를 더 씁니다.</li>
+<li><b>(강력 추천) 폰 알림 연결</b><br>에이전트가 질문하거나 승인이 필요할 때 텔레그램, 디스코드, 슬랙으로 받아서 폰으로 답할 수 있습니다.
+<div class="code"><button class="copy">복사</button><pre><code>gjc notify setup     # 처음 설정 (안내를 따라 봇 토큰 입력)
+gjc notify test      # 테스트 메시지 보내기
+gjc notify status    # 상태 확인</code></pre></div>
+gjc 안에서는 <code>/settings</code> → Notifications에서도 설정할 수 있습니다.
+<figure><img src="gjc-가이드-images/telegram-mobile-hero.png" alt="폰으로 답하기"><figcaption>폰으로 에이전트 질문에 답하기 (assets/telegram-mobile-hero.png). 자세한 연결법은 저장소의 docs/telegram-onboarding.md</figcaption></figure></li>
+<li><b>(선택) 최근 세션 자동으로 이어가기</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc config set autoResume true   # gjc를 켜면 이 폴더의 최근 세션을 자동으로 이어감</code></pre></div></li>
+<li><b>설정 확인</b>
+<div class="code"><button class="copy">복사</button><pre><code>gjc config list | grep -E "goal|ralplan|ultragoal|autoResume|ui.language"</code></pre></div></li>
+</ol>
+
+<h3 id="ralph-run">실제로 돌리기 (매번)</h3>
+<ol class="steps">
+<li><b>프로젝트 폴더에서 분리된 작업 공간으로 시작</b>
+<div class="code"><button class="copy">복사</button><pre><code>cd ~/Desktop/내프로젝트
+gjc --tmux --worktree login-feature</code></pre></div>
+<code>login-feature</code>는 원하는 작업 이름입니다(영문과 하이픈 권장).</li>
+<li><b>요구사항 인터뷰</b><br>하고 싶은 걸 대충 적어도 됩니다.
+<div class="code"><button class="copy">복사</button><pre><code>/skill:deep-interview 로그인 페이지에 구글 소셜 로그인을 추가하고 싶어</code></pre></div>
+gjc가 질문을 하나씩 합니다. 답할수록 모호함 점수가 내려가고, 충분히 명확해지면 요구사항 명세가 만들어집니다. 이 단계에서는 <b>코드를 건드리지 않습니다</b>.</li>
+<li><b>(선택) 조사가 필요하면 autoresearch</b><br>계획을 세우기 전에 "어떤 방법이 나은지", "최신 자료는 어떤지"처럼 <b>조사해서 결론을 내야 할 질문</b>이 있을 때만 씁니다. 필요 없으면 건너뛰어도 됩니다.
+<div class="code"><button class="copy">복사</button><pre><code>/skill:autoresearch "구글 소셜 로그인 구현 방식(라이브러리 A vs B) 중 우리 프로젝트에 맞는 것과 근거"</code></pre></div>
+결과는 코드가 아니라 <b>근거(evidence)와 주의점(caveats)이 붙은 결론(verdict)</b>입니다. 자세한 사용법은 <a href="#autoresearch">아래 autoresearch 자세히</a>를 보세요.</li>
+<li><b>계획 세우기</b>
+<div class="code"><button class="copy">복사</button><pre><code>/skill:ralplan</code></pre></div>
+PLANNER가 계획을 쓰고, ARCHITECT가 구조를 검토하고, CRITIC이 빈틈을 지적하고, 합의될 때까지 반복합니다. 중간에 확인 질문이 오면 답하세요.</li>
+<li><b>승인</b><br>
+<b>반자동</b>이면 마지막에 이런 선택지가 뜹니다:
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — ralplan approval</span></div><div class="body"><span class="t-m">최종 계획을 어떻게 할까요?</span>  <span class="mock-label">화면 재현</span>
+
+  Refine further                                   <span class="t-m">← 더 다듬기</span>
+<span class="t-sel">❯ Approve execution via ultragoal (Recommended)</span>   <span class="t-m">← 승인 후 자동 실행</span>
+  Stop here                                        <span class="t-m">← 계획만 저장하고 멈춤</span>
+  <span class="t-m">(직접 입력)</span></div></div>
+<b>완전 자동</b>(autoHandoff=ultragoal)이면 이 질문 없이 바로 다음 단계로 넘어갑니다.</li>
+<li><b>ultragoal 자동 실행</b><br>계획이 여러 개의 목표(goal)로 나뉘고, 목표마다 <b>구현 → 검증 → 증거 기록(checkpoint)</b>을 반복하며 끝까지 진행합니다. 하단 상태줄에 현재 목표가 보입니다. 이 동안 자리를 비워도 됩니다.<br>
+계획을 승인한 뒤 수동으로 시작하고 싶으면 gjc에게 <code>승인된 계획으로 ultragoal 실행해줘</code>라고 말하면 됩니다.</li>
+<li><b>진행 상황 확인</b><br>gjc 안에서 <code>진행 상황 알려줘</code>라고 물어보면 됩니다. 에이전트가 내부적으로 <code>gjc ultragoal status</code>를 실행합니다. 이 명령은 세션 정보가 필요해서 <b>gjc 세션 안에서만</b> 동작합니다. 별도 터미널에서 직접 치면 <code>a session id is required</code> 오류가 납니다.</li>
+<li><b>결과 확인 후 원본에 합치기</b><br>worktree에서 작업했으므로 원본은 그대로입니다. 결과가 좋으면 gjc에게 "변경 내용 요약하고 커밋해줘"라고 하거나 git으로 직접 합치세요. 마음에 안 들면 그 worktree를 버리면 끝입니다.</li>
+</ol>
+
+<h3 id="autoresearch">autoresearch 자세히: 언제, 어떻게 쓰나요?</h3>
+<p><code>autoresearch</code>는 <b>조사 전용 스킬</b>입니다. 웹 검색과 (필요하면) 데이터 실험을 섞어서 하나의 질문에 대해 <b>근거가 붙은 결론</b>을 냅니다. <b>코드는 절대 바꾸지 않습니다.</b></p>
+
+<div class="flow">
+<div class="node ro"><b>1. deep-interview</b><small>요구 정리</small></div><div class="arr">→</div>
+<div class="node ro" style="border-style:dashed"><b>2. autoresearch</b><small>(선택) 조사 → 결론</small></div><div class="arr">→</div>
+<div class="node ro"><b>3. ralplan</b><small>결론을 반영해 계획</small></div><div class="arr">→</div>
+<div class="node run"><b>4. ultragoal</b><small>실행</small></div>
+</div>
+<div class="note"><b>순서와 선택 여부</b>
+<ul>
+<li>gjc 공식 흐름은 <code>deep-interview → ralplan → ultragoal</code>이고, autoresearch는 <b>"리서치가 계획을 뒷받침해야 할 때" 넣는 선택 단계</b>입니다 (README 기준). <b>건너뛰어도 잘못된 것이 아닙니다.</b></li>
+<li>넣는다면 보통 <b>deep-interview 다음, ralplan 전</b>입니다. 인터뷰에서 정한 질문을 조사하고, 그 결론을 계획에 반영합니다.</li>
+<li>조사만 따로 하고 싶을 때는 autoresearch를 <b>맨 먼저 단독으로</b> 실행해도 됩니다 (아래 "방법 1").</li>
+</ul></div>
+
+<div class="tbl"><table>
+<tr><th>써야 할 때 ✅</th><th>쓰지 않아도 될 때 ❌</th></tr>
+<tr><td>
+<ul>
+<li>"A와 B 중 뭐가 나은가?"처럼 근거를 모아 <b>결론</b>을 내야 할 때</li>
+<li>최신 정보나 외부 자료를 찾아 비교해야 할 때</li>
+<li>데이터로 실험해서 확인해야 할 때 (벤치마크 등)</li>
+</ul></td><td>
+<ul>
+<li>계획 전에 간단히 찾아보는 정도 → <code>deep-interview</code>/<code>ralplan</code>이 알아서 함</li>
+<li>코드를 만들거나 고치는 일 → <code>ultragoal</code></li>
+<li>파일 하나 읽으면 끝나는 질문 → 그냥 질문</li>
+</ul></td></tr>
+</table></div>
+
+<h4 style="margin:18px 0 6px">방법 1. 질문을 바로 주기 (가장 쉬움)</h4>
+<div class="code"><button class="copy">복사</button><pre><code>/skill:autoresearch "조사하고 싶은 질문"</code></pre></div>
+<p>gjc가 먼저 <b>목표, 제약, 결과물 형태</b>를 질문으로 확인한 뒤에 조사를 시작합니다. 이때 <b>모드</b>도 정합니다.</p>
+
+<h4 style="margin:18px 0 6px">방법 2. deep-interview 결과를 그대로 넘기기</h4>
+<div class="code"><button class="copy">복사</button><pre><code>/skill:autoresearch --spec .gjc/_session-세션ID/specs/deep-interview-이름.md</code></pre></div>
+<ul>
+<li>인터뷰에서 만든 명세 파일을 읽어서 <b>추가 질문 없이</b> 바로 조사를 시작합니다.</li>
+<li>명세 파일 위치 찾기: <code>ls .gjc/_session-*/specs/</code></li>
+<li>⚠ 명세 안에 <code>autoresearch-mode: web</code> 같은 <b>모드 줄이 반드시 있어야</b> 합니다. 없으면 바로 실패합니다. 인터뷰할 때 "autoresearch로 이어서 조사할 거야, 모드는 web"이라고 말해 두거나, 헷갈리면 방법 1을 쓰세요.</li>
+</ul>
+
+<div class="tbl"><table>
+<tr><th>모드</th><th>쓰는 근거</th><th>예</th></tr>
+<tr><td><code>web</code></td><td>웹 검색만</td><td>"요즘 많이 쓰는 방식 비교", "공식 문서 기준 정리" — <b>왕초보는 대부분 이것</b></td></tr>
+<tr><td><code>data</code></td><td>내 컴퓨터의 데이터·실험만</td><td>"이 CSV에서 X가 성립하는가?", 벤치마크</td></tr>
+<tr><td><code>mixed</code></td><td>웹 + 데이터 둘 다</td><td>웹에서 찾은 방법을 내 데이터로 시험</td></tr>
+</table></div>
+
+<p><b>결과물과 관리 명령</b></p>
+<ul>
+<li>결과: <code>status</code>(결론), <code>evidence[]</code>(근거 목록), <code>caveats[]</code>(주의점)가 담긴 <b>verdict(판정)</b>. 저장 위치는 <code>.gjc/_session-세션ID/autoresearch/</code>입니다.</li>
+<li>결론이 확실하면(<code>conclusive</code>) 조사가 끝나고 자동 정리됩니다. 불확실하면(<code>inconclusive</code>) 열린 상태로 남아 이어서 조사할 수 있습니다.</li>
+<li>조사 중에도 goal 모드가 결론이 나올 때까지 계속 밀어붙입니다. 멈추려면 <kbd>Esc</kbd>.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>하고 싶은 것</th><th>gjc에게 말하기 (내부 명령)</th></tr>
+<tr><td>조사 진행 상황·결론 보기</td><td>"autoresearch 결과 보여줘" (<code>gjc autoresearch read --json</code>)</td></tr>
+<tr><td>조사를 버리고 새로 시작</td><td>"autoresearch 미션 정리해줘" (<code>gjc autoresearch clear</code>)</td></tr>
+<tr><td>결론을 계획에 반영</td><td>결론이 나온 뒤 <code>/skill:ralplan 방금 autoresearch 결론을 반영해서 계획 세워줘</code></td></tr>
+</table></div>
+<div class="note"><b>계획 다음에 자동으로 조사하게 하기 (고급)</b> <code>gjc config set gjc.ralplan.autoHandoff autoresearch</code>로 두면, 계획이 확정된 뒤 실행(ultragoal) 대신 <b>그 계획을 바탕으로 조사를 이어가는</b> 쪽으로 자동으로 넘어갑니다. 구현이 목적이라면 <code>ultragoal</code>(또는 <code>off</code>)로 두세요.</div>
+
+<h3 id="ralph-control">중간에 멈추기 / 다시 시작</h3>
+<div class="tbl"><table>
+<tr><th>상황</th><th>방법</th></tr>
+<tr><td>지금 하는 작업만 멈추기</td><td><kbd>Esc</kbd></td></tr>
+<tr><td>방향 바꾸기</td><td>멈춘 뒤 말로 지시 ("A 말고 B 방식으로 해")</td></tr>
+<tr><td>실패한 목표만 다시</td><td>gjc에게 "실패한 목표 다시 시도해줘" (내부 명령: <code>gjc ultragoal complete-goals --retry-failed</code>)</td></tr>
+<tr><td>창을 닫았다가 다시 붙기</td><td>같은 폴더에서 <code>gjc --tmux --continue</code> 또는 <code>gjc -c</code></td></tr>
+<tr><td>ultragoal 상태가 꼬였을 때</td><td>gjc 안에서 "ultragoal 상태 초기화해줘" (내부 명령: <code>gjc state clear --force --mode ultragoal</code>, 현재 세션 것만 지움)</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="settings">8. 자주 바꾸는 설정 모음</h2>
+<div class="tbl"><table>
+<tr><th>설정</th><th>기본값</th><th>뜻</th><th>바꾸는 명령</th></tr>
+<tr><td><code>ui.language</code></td><td>en</td><td>화면 언어</td><td><code>gjc config set ui.language ko</code></td></tr>
+<tr><td><code>gjc.ralplan.autoHandoff</code></td><td>off</td><td>계획 확정 후 자동 실행 대상 (off / ultragoal / autoresearch)</td><td><code>gjc config set gjc.ralplan.autoHandoff ultragoal</code></td></tr>
+<tr><td><code>goal.enabled</code></td><td>true</td><td>goal 모드 (ultragoal에 필요)</td><td><code>gjc config set goal.enabled true</code></td></tr>
+<tr><td><code>gjc.ultragoal.nudgeBudget</code></td><td>10</td><td>목표당 재시도 독촉 횟수</td><td><code>gjc config set gjc.ultragoal.nudgeBudget 15</code></td></tr>
+<tr><td><code>gjc.ralplan.maxIterations</code></td><td>5</td><td>계획 합의 반복 횟수 (1~20)</td><td><code>gjc config set gjc.ralplan.maxIterations 8</code></td></tr>
+<tr><td><code>gjc.deepInterview.ambiguityThreshold</code></td><td>0.05</td><td>인터뷰를 끝낼 모호함 기준 (낮을수록 질문이 많아짐)</td><td><code>gjc config set gjc.deepInterview.ambiguityThreshold 0.1</code></td></tr>
+<tr><td><code>autoResume</code></td><td>false</td><td>실행할 때 최근 세션 자동으로 이어가기</td><td><code>gjc config set autoResume true</code></td></tr>
+<tr><td><code>startup.checkUpdate</code></td><td>true</td><td>시작할 때 새 버전 알림</td><td><code>gjc config set startup.checkUpdate false</code></td></tr>
+</table></div>
+<p>전체 보기: <code>gjc config list</code> · 하나 보기: <code>gjc config get 키</code> · gjc 안에서는 <code>/settings</code></p>
+
+<!-- ============================================================ -->
+<h2 id="keys">9. 슬래시 명령 · 단축키</h2>
+<div class="grid">
+<div class="card"><h4>슬래시 명령</h4><p>
+<code>/login</code> 로그인<br><code>/model</code> 모델·프리셋<br><code>/settings</code> 설정<br><code>/theme</code> 테마<br><code>/extensions</code> 스킬·MCP·훅 관리<br><code>/provider add --preset 이름</code> 프로바이더 추가<br><code>/skill:deep-interview</code> 요구 정리<br><code>/skill:ralplan</code> 계획<br><code>/skill:ultragoal</code> 목표 실행<br><code>/skill:autoresearch</code> 조사</p></div>
+<div class="card"><h4>단축키</h4><p>
+<kbd>Ctrl</kbd>+<kbd>P</kbd> 명령 팔레트<br><kbd>Ctrl</kbd>+<kbd>L</kbd> 모델 선택<br><kbd>Alt</kbd>+<kbd>N</kbd> 모델 순환<br><kbd>Shift</kbd>+<kbd>Tab</kbd> 사고 수준 순환<br><kbd>Ctrl</kbd>+<kbd>T</kbd> 사고 과정 보기 토글<br><kbd>Ctrl</kbd>+<kbd>O</kbd> 도구 출력 펼치기<br><kbd>Ctrl</kbd>+<kbd>R</kbd> 이전 입력 검색<br><kbd>Ctrl</kbd>+<kbd>G</kbd> 외부 편집기로 긴 글 쓰기<br><kbd>Esc</kbd> 중단 · <kbd>Ctrl</kbd>+<kbd>D</kbd> 종료</p></div>
+</div>
+<div class="note"><b>Mac에서 Alt 단축키가 안 될 때</b>
+<ul>
+<li>Mac에서 Alt는 <kbd>Option</kbd> 키입니다.</li>
+<li><b>한글 입력 상태에서는 Alt 단축키가 먹지 않을 수 있습니다.</b> 입력기를 영문(ABC)으로 바꾸고 누르세요.</li>
+<li>iTerm2: Settings → Profiles → Keys → General에서 Left/Right Option Key를 <code>Esc+</code>로 설정합니다. 기본 터미널 앱: 설정 → 프로필 → 키보드 → "Option 키를 Meta 키로 사용"을 켭니다.</li>
+<li>자세한 내용은 저장소의 docs/macos-option-key.md를 보세요.</li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="trouble">10. 문제 해결</h2>
+<div class="tbl"><table>
+<tr><th>증상</th><th>해결</th></tr>
+<tr><td><code>404 ... model: claude-3-5-sonnet-20240620</code> 오류, 상태줄에 <code>Anthropic Sonnet 3.5</code></td><td>gjc가 옛 버전이라 Claude 5.5 모델을 모르는 상태입니다. <code>gjc update</code> → 켜져 있던 gjc를 전부 종료 → 다시 실행 (<a href="#install">2장 3단계</a>)</td></tr>
+<tr><td>모델 목록에 있는데 고르면 <code>404 Requested entity was not found</code></td><td>목록에는 있지만 실제로는 제공되지 않는 모델입니다 (예: <code>gemini-pro-agent</code>). 다른 모델로 바꾸세요. 미리 시험: <code>gjc -p --no-session --model 모델이름 "Reply OK"</code></td></tr>
+<tr><td><code>gjc: command not found</code></td><td>터미널을 다시 엽니다. 그래도 안 되면 <code>~/.local/bin</code>이 PATH에 있는지 확인합니다</td></tr>
+<tr><td>모델 목록에 원하는 모델이 없음</td><td>해당 프로바이더에 <code>/login</code> 했는지 확인 → <code>gjc --list-models 이름</code></td></tr>
+<tr><td>로그인했는데 응답이 없거나 오류</td><td><code>gjc accounts check anthropic</code> → 안 되면 <code>/login</code> 다시. 구독 한도도 확인</td></tr>
+<tr><td>스킬·MCP·플러그인이 안 보임</td><td><code>gjc customize doctor</code> (원인과 해결 명령을 알려 줌)</td></tr>
+<tr><td>ultragoal이 계속 같은 곳에서 실패</td><td><kbd>Esc</kbd>로 멈추고 방향을 지시합니다. 그래도 안 되면 <code>/skill:ralplan</code>으로 계획을 다시 세웁니다</td></tr>
+<tr><td>디스크 용량이 부족함</td><td><code>gjc gc --disk</code>로 확인 → <code>gjc gc --prune</code>으로 정리</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="cheat">11. 한 장 요약 (복사용)</h2>
+<div class="code"><button class="copy">복사</button><pre><code># ── 처음 한 번 ──────────────────────────────
+gjc config set ui.language ko                    # 한국어 화면
+gjc                                              # 실행 후 /login, /model
+gjc setup defaults --check                       # 기본 스킬 확인
+gjc config set gjc.ralplan.autoHandoff ultragoal # (완전 자동만)
+gjc notify setup                                 # 폰 알림 (추천)
+
+# ── 매번 ────────────────────────────────────
+cd ~/Desktop/내프로젝트
+gjc --tmux --worktree 작업이름
+/skill:deep-interview 하고 싶은 것
+/skill:autoresearch "조사할 질문"   # (선택) 조사가 필요할 때만
+/skill:ralplan
+# 반자동: "Approve execution via ultragoal" 선택 → 자동 실행
+# 완전 자동: 바로 실행됨
+
+# ── 다시 붙기 / 이어가기 ─────────────────────
+gjc --tmux --continue      또는      gjc -c</code></pre></div>
+
+<div class="checklist"><h3 id="check">체크리스트</h3><ul>
+<li><label><input type="checkbox"> <code>gjc --version</code>이 나온다</label></li>
+<li><label><input type="checkbox"> <code>/login</code>으로 구독이나 API 키를 연결했다</label></li>
+<li><label><input type="checkbox"> <code>/model</code>에서 프리셋을 골랐거나 역할 5개를 지정했다</label></li>
+<li><label><input type="checkbox"> 간단한 질문에 응답이 온다</label></li>
+<li><label><input type="checkbox"> <code>gjc setup defaults --check</code>에 문제가 없다</label></li>
+<li><label><input type="checkbox"> 반자동과 완전 자동 중 하나를 정하고 <code>autoHandoff</code>를 설정했다</label></li>
+<li><label><input type="checkbox"> 자동 실행은 <code>--worktree</code>에서 한다</label></li>
+<li><label><input type="checkbox"> (추천) 폰 알림을 연결했다</label></li>
+</ul></div>
+
+<!-- ============================================================ -->
+<h2 id="wiki">12. 실전 예제: 하네스 엔지니어링 학습 위키 만들기 (LLM-Wiki 방식)</h2>
+<p><a href="https://github.com/walkinglabs/learn-harness-engineering">learn-harness-engineering</a> 강의를 <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Karpathy의 LLM-Wiki</a> 방식으로 정리해서 한국어 학습 위키를 gjc로 만드는 예제입니다.</p>
+
+<h3 id="wiki-analysis">12-1. 작업 분석</h3>
+<div class="grid">
+<div class="card"><h4>📚 공부할 자료</h4><p>강의 14개, 실습 프로젝트 8개, 실제 하네스 분석 4개(Pi, Claude Code, Codex, DeepSeek), 템플릿 모음. 원문은 영어이고 한국어 번역본도 들어 있습니다. 같은 개념이 여러 강의에 반복해서 나와서 <b>개념 페이지끼리 연결하는 일</b>이 핵심입니다.</p></div>
+<div class="card"><h4>🗂️ 층 3개 (LLM-Wiki)</h4><p><code>raw/</code> 원본 자료 (절대 수정 안 함)<br><code>wiki/</code> LLM이 쓰고 관리하는 페이지<br><code>AGENTS.md</code> 규칙과 작업 절차를 적은 스키마 파일</p></div>
+<div class="card"><h4>⚙️ 작업 3가지</h4><p><b>Ingest</b>: 자료 하나를 읽고 페이지 10~15개 갱신<br><b>Query</b>: 위키를 근거로 출처를 붙여 답하기<br><b>Lint</b>: 모순, 고아 페이지(아무 데서도 링크되지 않은 페이지), 빠진 연결 점검</p></div>
+<div class="card"><h4>📄 필수 파일</h4><p><code>index.md</code>: 전체 목차<br><code>log.md</code>: <code>## [날짜] ingest | 제목</code> 형식의 작업 기록</p></div>
+</div>
+<div class="tip"><b>gjc와 잘 맞는 점</b>
+<ul>
+<li>프로젝트 맨 위 폴더의 <code>AGENTS.md</code>를 gjc가 지침으로 그대로 읽습니다 (gjc 문서 <code>docs/customization.md</code>에서 확인).</li>
+<li>Ingest, Query, Lint 절차를 스킬(<code>.gjc/skills/</code>)로 만들어 <code>/skill:wiki-ingest</code>처럼 부를 수 있습니다.</li>
+<li>자료 26개(강의 14 + 프로젝트 8 + 하네스 분석 4)를 하나씩 처리하는 일은 ultragoal의 "목표 여러 개를 순서대로 끝까지" 방식과 딱 맞습니다.</li>
+</ul></div>
+
+<div class="tbl"><table>
+<tr><th>역할</th><th>이 작업에서 하는 일</th><th>중요한 것</th></tr>
+<tr><td><span class="badge b-def">DEFAULT</span></td><td>자료를 읽고 나와 핵심을 토론하고 요약 방향을 정함 (Ingest·Query의 주인공)</td><td><b>이해력과 한국어 문장 품질</b></td></tr>
+<tr><td><span class="badge b-exe">EXECUTOR</span></td><td>마크다운 페이지 10~15개를 쓰고 고치고, index와 log 갱신</td><td>정확하고 빠른 반복 작업</td></tr>
+<tr><td><span class="badge b-arc">ARCHITECT</span></td><td>위키 구조 설계 (폴더, 페이지 종류, 링크 규칙)</td><td>처음 한 번의 큰 설계</td></tr>
+<tr><td><span class="badge b-pln">PLANNER</span></td><td>26개 자료 처리 순서와 완료 기준</td><td>꼼꼼함</td></tr>
+<tr><td><span class="badge b-crt">CRITIC</span></td><td>Lint: 원문과 위키가 다른 곳, 모순, 빠진 연결 찾기</td><td><b>다른 시각</b> (다른 회사 모델)</td></tr>
+</table></div>
+
+<h3 id="wiki-models">12-2. 이 작업용 추천 모델</h3>
+<p>5장의 <a href="#model-mix">Claude + Gemini 추천 설정</a>에서 <b>DEFAULT 한 곳만 바꿉니다</b>.</p>
+<div class="tbl"><table>
+<tr><th>역할</th><th>추천</th><th>사고 수준</th><th>코딩용 추천과 비교</th></tr>
+<tr><td><span class="badge b-def">DEFAULT</span></td><td><code>anthropic/claude-opus-5-5</code></td><td><b>medium</b></td><td>🔄 Sonnet → <b>Opus</b>. 대화 중 요약과 개념 정리가 결과물의 질을 정합니다</td></tr>
+<tr><td><span class="badge b-exe">EXECUTOR</span></td><td><code>anthropic/claude-sonnet-5-5</code></td><td>medium</td><td>그대로. 페이지 쓰기는 반복 작업이라 빠른 모델이 낫습니다</td></tr>
+<tr><td><span class="badge b-arc">ARCHITECT</span></td><td><code>anthropic/claude-opus-5-5</code></td><td>xhigh</td><td>그대로</td></tr>
+<tr><td><span class="badge b-pln">PLANNER</span></td><td><code>anthropic/claude-opus-5-5</code></td><td>high</td><td>그대로</td></tr>
+<tr><td><span class="badge b-crt">CRITIC</span></td><td><code>google-antigravity/gemini-4-argon-high</code></td><td>high</td><td>그대로. Lint에서 Claude가 쓴 글을 Gemini가 원문과 대조해 검토합니다</td></tr>
+</table></div>
+<div class="note"><b>참고할 점</b>
+<ul>
+<li><b>한도가 빨리 닳으면</b> DEFAULT를 다시 <code>claude-sonnet-5-5:high</code>로 내리고, Opus는 설계·계획·검토 역할에만 씁니다.</li>
+<li><b>예비 모델:</b> 자료 26개를 처리하다 보면 Claude 구독 한도에 닿을 수 있습니다. 같은 모델을 Antigravity 할당량으로 쓰는 <code>google-antigravity/claude-opus-5-5-high</code>를 예비로 넣어 두세요.</li>
+<li>지금 계정에 있는 Claude 5.5 모델과 <code>gemini-4-argon-high</code>는 모두 1M 토큰 문맥을 지원합니다. 위키 전체를 한 번에 읽는 Lint 작업도 문맥 크기 때문에 막히지는 않습니다.</li>
+<li><code>/model</code> 메뉴로 설정할 때는 <a href="#model-mix">5장 따라 하기</a>의 2단계(DEFAULT)만 <code>claude-opus-5-5</code> + <code>medium</code>으로 바꾸면 됩니다.</li>
+</ul></div>
+<div class="code"><button class="copy">복사</button><pre><code># ~/.gjc/agent/config.yml — 학습 위키 작업용
+modelRoles:
+  default:
+    - anthropic/claude-opus-5-5:medium
+    - google-antigravity/claude-opus-5-5-medium   # Claude 한도 초과 시
+task:
+  agentModelOverrides:
+    executor: anthropic/claude-sonnet-5-5:medium
+    architect: anthropic/claude-opus-5-5:xhigh
+    planner: anthropic/claude-opus-5-5:high
+    critic:
+      - google-antigravity/gemini-4-argon-high:high
+      - anthropic/claude-opus-5-5:high            # Gemini 막히면</code></pre></div>
+
+<h3 id="wiki-steps">12-3. gjc에서 구현하는 순서</h3>
+<ol class="steps">
+<li><b>프로젝트 폴더 만들기</b> (일반 터미널)
+<div class="code"><button class="copy">복사</button><pre><code>mkdir -p ~/Desktop/harness-wiki && cd ~/Desktop/harness-wiki
+git init
+mkdir -p raw wiki
+git clone https://github.com/walkinglabs/learn-harness-engineering raw/learn-harness-engineering
+curl -L https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw -o raw/karpathy-llm-wiki.md</code></pre></div>
+마지막 <code>curl</code> 주소는 2026-11-05에 실제로 받아지는 것(약 12KB)을 확인했습니다. 받은 파일이 비어 있으면 gist 페이지의 <b>Raw</b> 버튼에서 주소를 다시 복사하세요.</li>
+<li><b>gjc 실행 후 요구사항 인터뷰</b><br><code>cd ~/Desktop/harness-wiki</code>에서 <code>gjc</code>를 실행하고, 아래를 그대로 붙여넣으세요.
+<div class="code"><button class="copy">복사</button><pre><code>/skill:deep-interview raw/learn-harness-engineering 강의 14개·프로젝트 8개·harness-designs 4개를 raw/karpathy-llm-wiki.md 방식(LLM-Wiki)으로 한국어 학습 위키를 만들고 싶어. raw/는 절대 수정하지 않고, wiki/ 아래에 index.md, log.md, overview.md와 강의·개념·프로젝트·하네스 페이지를 만들고, 규칙은 프로젝트 루트 AGENTS.md(스키마)에 정의. ingest/query/lint는 .gjc/skills/ 아래 스킬로 만들어서 /skill:wiki-ingest 처럼 쓰고 싶어. Obsidian으로 볼 거라 [[위키링크]] 형식.</code></pre></div>
+<div class="tip"><b>인터뷰에서 정해 둘 것</b> 강의 저장소 안에 한국어 번역본이 이미 있습니다. <b>영어 원문을 기준(출처)으로 삼고, 한국어 번역본은 용어를 맞추는 참고용</b>으로 쓰도록 이 단계에서 정해 두세요.</div>
+
+<h4 id="wiki-confirm" style="margin:18px 0 6px">인터뷰 중에 "구성요소가 맞나요?" 확인 질문이 나오면</h4>
+<p>인터뷰가 어느 정도 진행되면 gjc가 정리한 구성요소 목록을 보여 주고 아래처럼 묻습니다.</p>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>gjc — deep-interview</span></div><div class="body"><span class="t-sel">❯ 1. 맞아요 (Recommended)</span>
+  2. 구성요소 추가/제거/병합
+  3. 일부 구성요소 보류
+  4. Other (type your own)
+  5. Ask about these choices</div></div>
+<p><b>질문 위쪽에 나온 구성요소 목록이 아래 체크리스트와 맞으면 <code>1. 맞아요</code>를 고르면 됩니다.</b></p>
+<div class="tbl"><table>
+<tr><th>목록에 있어야 할 것</th><th>뜻</th></tr>
+<tr><td><code>raw/</code>는 읽기 전용</td><td>원본 자료는 절대 수정하지 않음</td></tr>
+<tr><td><code>wiki/index.md</code>, <code>wiki/log.md</code>, <code>wiki/overview.md</code></td><td>목차, 작업 기록, 전체 개요</td></tr>
+<tr><td>페이지 종류: 강의 / 개념 / 프로젝트 / 하네스</td><td>위키에 만들 페이지의 종류</td></tr>
+<tr><td>프로젝트 루트 <code>AGENTS.md</code></td><td>규칙(스키마) 파일</td></tr>
+<tr><td>스킬 3개: <code>wiki-ingest</code>, <code>wiki-query</code>, <code>wiki-lint</code></td><td><code>.gjc/skills/</code> 아래에 만들 작업 절차</td></tr>
+<tr><td><code>[[위키링크]]</code> 형식</td><td>Obsidian에서 페이지끼리 연결해서 보기 위함</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>상황</th><th>고를 번호</th></tr>
+<tr><td>위 항목이 다 있음</td><td><b><code>1. 맞아요</code></b></td></tr>
+<tr><td>빠진 게 있거나 원하지 않는 게 들어 있음</td><td><code>2. 구성요소 추가/제거/병합</code> → 고칠 내용을 입력</td></tr>
+<tr><td>어떤 건 나중에 하고 싶음</td><td><code>3. 일부 구성요소 보류</code>. 처음엔 추천하지 않습니다. 스킬 3개까지 한 번에 정해 두는 게 나중에 편합니다</td></tr>
+<tr><td>선택지가 무슨 뜻인지 모르겠음</td><td><code>5. Ask about these choices</code> → gjc가 각 선택지를 설명해 줍니다</td></tr>
+</table></div>
+<div class="note"><b>아직 안 정했다면 꼭 넣을 것 하나</b>
+"영어 원문을 기준(출처)으로, 한국어 번역본은 용어 참고용" 규칙이 목록에 없다면 <code>2</code>를 고르고 아래를 입력하세요. 앞 질문에서 이미 정했다면 그냥 <code>1</code>을 고르면 됩니다.
+<div class="code"><button class="copy">복사</button><pre><code>출처는 영어 원문 기준으로 하고, 저장소의 한국어 번역본은 용어 통일 참고용으로만 사용. 각 위키 페이지에 원문 파일 경로를 출처로 표시.</code></pre></div></div></li>
+<li><b>계획 세우기</b>
+<div class="code"><button class="copy">복사</button><pre><code>/skill:ralplan</code></pre></div>
+ARCHITECT(Opus)가 위키 구조를 설계하고 CRITIC(Gemini)이 검토합니다. 계획에 아래 두 가지가 목표로 들어가는지 확인하세요.
+<ul>
+<li>1번 목표: 스키마(<code>AGENTS.md</code>)와 스킬 3개 만들기</li>
+<li>그다음 목표들: 자료 26개 ingest를 강의 순서대로 하나씩, 마지막에 lint</li>
+</ul>
+<div class="note" id="wiki-autoresearch"><b>autoresearch를 건너뛰었다면?</b>
+이 프로젝트는 공부할 자료(<code>raw/</code>)가 이미 내 컴퓨터에 있어서 <b>autoresearch 없이도 진행할 수 있습니다</b>. 다만 위키 구조를 정하기 전에 "LLM-Wiki를 실제로 어떻게 운영하는 게 좋은지"를 조사하고 싶다면 이렇게 넣으세요.
+<ol>
+<li>지금 진행 중인 <code>ralplan</code>은 끝까지 진행합니다. 마지막 승인 질문에서 <b><code>Stop here</code></b>를 고르면 계획이 "승인 대기"로 저장되고 실행은 안 됩니다.</li>
+<li>조사 실행:
+<div class="code"><button class="copy">복사</button><pre><code>/skill:autoresearch "Karpathy LLM-Wiki 방식으로 강의 자료를 정리할 때 페이지 종류·[[위키링크]] 규칙·index/log 형식·ingest와 lint 절차의 모범 사례를 웹 자료로 조사해서, 이 프로젝트 AGENTS.md에 넣을 규칙 제안을 결론으로 정리해줘. 모드는 web."</code></pre></div></li>
+<li>결론이 나오면 계획에 반영:
+<div class="code"><button class="copy">복사</button><pre><code>/skill:ralplan 방금 autoresearch 결론을 반영해서 저장된 위키 계획을 수정해줘</code></pre></div></li>
+<li>마지막 승인에서 <code>Approve execution via ultragoal</code> → 실행</li>
+</ol>
+위키를 다 만든 뒤에도 쓸모가 있습니다. <code>wiki-lint</code>에서 "웹 자료로 채울 수 있는 빈칸"이 나오면, 그 빈칸을 <code>/skill:autoresearch</code>로 조사해서 결론을 새 자료처럼 ingest하면 됩니다.</div></li>
+<li><b>실행</b><br>승인하면 ultragoal이 목표를 하나씩 끝까지 진행합니다.
+<div class="note"><b>처음엔 직접 보면서</b> 원작자는 "자료를 하나씩, 직접 보면서 ingest"하길 권합니다. 그래서 <b>처음 2~3개 강의는 반자동</b>(<code>gjc.ralplan.autoHandoff = off</code>)으로 결과를 확인하고 <code>AGENTS.md</code> 규칙을 다듬은 뒤, 나머지를 자동으로 돌리는 걸 추천합니다. 자동 실행 설정은 <a href="#ralph">7장</a>을 보세요.</div></li>
+<li><b>다 만든 뒤 활용</b>
+<div class="code"><button class="copy">복사</button><pre><code>/skill:wiki-query 하네스와 프롬프트 엔지니어링의 차이는?
+/skill:wiki-lint</code></pre></div>
+<ul>
+<li>좋은 답변은 위키 페이지로 저장합니다.</li>
+<li>주기적으로 <code>/skill:wiki-lint</code>를 돌립니다.</li>
+<li><code>wiki/</code> 폴더를 Obsidian으로 열면 그래프 뷰로 개념 사이의 연결을 볼 수 있습니다.</li>
+</ul>
+<code>wiki-query</code>, <code>wiki-lint</code>는 3단계에서 gjc가 만들 스킬 이름의 예시입니다. 실제 이름은 계획에서 정한 대로 쓰세요.</li>
+</ol>
+
+<h2 id="links">13. 한국어 자료 · 참고 링크</h2>
+<div class="tbl"><table>
+<tr><th>자료</th><th>링크</th><th>메모</th></tr>
+<tr><td>공식 한국어 README</td><td><a href="https://github.com/Yeachan-Heo/gajae-code/blob/main/README.ko.md">README.ko.md</a></td><td>공식 한국어 문서. 개요, 설치, 워크플로</td></tr>
+<tr><td>공식 한국어 치트시트 (PDF 3쪽)</td><td><a href="https://github.com/Yeachan-Heo/gajae-code/tree/main/docs/cheatsheet">docs/cheatsheet</a></td><td>명령, 단축키, 설정 총정리. 내 PC: <code>~/Desktop/gajae/docs/cheatsheet/gajae-code-cheatsheet-ko_A4.pdf</code></td></tr>
+<tr><td>멀티벤더 설정 가이드 (커뮤니티)</td><td><a href="https://github.com/project820/gjc-multivendor-setup-guide">gjc-multivendor-setup-guide</a></td><td>역할마다 여러 회사 모델을 섞는 프로필 예시</td></tr>
+<tr><td>추가 스킬 마켓 (커뮤니티)</td><td><a href="https://github.com/devswha/oh-my-gajae-code">oh-my-gajae-code</a></td><td>워크플로 스킬과 슬래시 명령 추가</td></tr>
+<tr><td>공식 사이트 (영어)</td><td><a href="https://gajae-code.com">gajae-code.com</a></td><td>Getting Started, Skills, Troubleshooting</td></tr>
+<tr><td>모델·프로바이더 상세 (영어)</td><td><a href="https://github.com/Yeachan-Heo/gajae-code/blob/main/docs/models.md">docs/models.md</a></td><td>프리셋 전체 목록, models.yml 형식</td></tr>
+</table></div>
+<p class="sub">이 가이드의 설정 키와 메뉴 문구는 gjc 소스(main 브랜치, <code>settings-schema.ts</code>, <code>model-selector.ts</code>, 번들 스킬 ralplan·ultragoal)와 <code>gjc --help</code>, <code>gjc config list</code>, <code>gjc --list-models</code> 출력(0.19.3)으로 확인했습니다.</p>
+
+</main>
+<script>
+const toc=document.getElementById('toc');
+document.querySelectorAll('main h2[id], main h3[id]').forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName==='H3'?'l3':'l2';toc.appendChild(a)});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)});
+const links=[...toc.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'0px 0px -70% 0px'});
+document.querySelectorAll('main h2[id], main h3[id]').forEach(h=>io.observe(h));
+</script>
+</body>
+</html>
